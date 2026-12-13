@@ -33,6 +33,7 @@ webpack は以下のモジュールをサポートします。
 ```javascript
 // ESM (ECMAScript Modules)
 import foo from "./foo";
+
 export default foo;
 import("./foo.wasm"); // native support for WebAssembly
 import("./foo.json"); // native support for JSON
@@ -251,11 +252,10 @@ https://groups.google.com/forum/#!msg/comp.lang.lisp/6zpZsWFFW18/-z_8hHRAIf4J
 ```javascript
 // index.js (entry point)
 import a from "./a";
-
-console.log(a);
-
 // a.js
 import { b1 } from "./b";
+
+console.log(a);
 
 const a = `${b1} from b`; // 使われる
 
