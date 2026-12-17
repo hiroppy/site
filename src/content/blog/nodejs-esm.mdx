@@ -140,6 +140,25 @@ console.log(this); // {}
 ### ルートが ESM
 
 ```javascript
+// fsはNodeのネイティブモジュールであるため、CJSで書かれています
+// モジュールがCJSの場合、named importは使えません
+// { url: 'file:///xxxx/index.mjs' }
+// whatwg urlに準拠しているので、urlと同様の書き方が可能です
+import * as t from "file:///xxx/test";
+import { readdirSync } from "fs";
+// [Module] { a: 1, default: 'dog' }
+
+// =========================
+// CJSのモジュールをESMで入れる方法は以下のとおりです
+import fs from "fs";
+// CJSはdefaultに包まれる
+import * as fs from "fs";
+// defaultをfsにリネームする
+import { default as fs } from "fs";
+// undefined
+
+import * as t from "./test";
+
 // index.mjs
 
 // === 🙅bad ===
@@ -150,35 +169,22 @@ const test = require("./test"); // ReferenceError: require is not defined
 // __dirnameは定義されていないので、エラーとなります
 console.log(__dirname);
 
-// fsはNodeのネイティブモジュールであるため、CJSで書かれています
-// モジュールがCJSの場合、named importは使えません
-import { readdirSync } from "fs"; // syntaxError: The requested module 'fs' does not provide an export named 'readdirSync'
+// syntaxError: The requested module 'fs' does not provide an export named 'readdirSync'
 
 // ---------------------------------------------------------
 
 // === 🙆 good ===
 
-console.log(this); // undefined
+console.log(this);
 
-import * as t from "./test";
+console.log(import.meta);
 
-console.log(import.meta); // { url: 'file:///xxxx/index.mjs' }
+console.log(t);
 
-// whatwg urlに準拠しているので、urlと同様の書き方が可能です
-import * as t from "file:///xxx/test";
-console.log(t); // [Module] { a: 1, default: 'dog' }
-
-// =========================
-// CJSのモジュールをESMで入れる方法は以下のとおりです
-import fs from "fs";
 console.log(typeof fs.readdirSync);
 
-// CJSはdefaultに包まれる
-import * as fs from "fs";
 console.log(typeof fs.default.readdirSync);
 
-// defaultをfsにリネームする
-import { default as fs } from "fs";
 console.log(typeof fs.readdirSync);
 // =========================
 

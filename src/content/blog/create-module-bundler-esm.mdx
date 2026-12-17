@@ -259,7 +259,9 @@ import { a } from "module";
 import * as a from "module";
 // ImportSpecifier
 import { a as b } from "module";
-import { default as a } from "module"; // CJSとESMの互換ブリッジ
+import { default as a } from "module";
+
+// CJSとESMの互換ブリッジ
 ```
 
 **ゴールは`require`に変更し、格納先の変数名に Id 込の名前を付与することです。**
